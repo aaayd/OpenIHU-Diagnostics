@@ -1,0 +1,1151 @@
+{
+ "version": "1.0",
+ "about": "General advice of the OpenIHU Diagnostics project about standardised codes. Not from Volvo.",
+ "entries": [
+  {
+   "codes": [
+    "P0299",
+    "P2262",
+    "P2263"
+   ],
+   "means": "The turbo delivers less boost than the engine module asks for.",
+   "related": [
+    "Turbo",
+    "Intake",
+    "EGR"
+   ],
+   "causes": [
+    "A split or loose charge air hose",
+    "A leak at the charge air cooler",
+    "Turbo vanes that stick or their actuator",
+    "A boost pressure sensor that reads wrongly",
+    "A clogged air filter"
+   ],
+   "checks": [
+    "Listen for a hiss or whistle under load.",
+    "With the engine off and cold, look for loose plugs, chafed wires and split hoses near the part.",
+    "Compare requested and actual boost at the same load. A gap that grows with load fits a leak.",
+    "Record the values to watch on a drive with a second person, and look at them afterwards."
+   ],
+   "live": [
+    "boost_want",
+    "boost_is",
+    "boost_diff",
+    "vgt_want",
+    "vgt_is",
+    "map",
+    "rpm"
+   ]
+  },
+  {
+   "codes": [
+    "P0234"
+   ],
+   "means": "The boost pressure is higher than the engine module asks for.",
+   "related": [
+    "Turbo",
+    "Intake"
+   ],
+   "causes": [
+    "Turbo vanes stuck in the closed position",
+    "Their actuator or its supply",
+    "A pressure sensor that reads too high"
+   ],
+   "checks": [
+    "With the engine off and cold, look for loose plugs, chafed wires and split hoses near the part.",
+    "Drive gently: too much boost can harm the engine.",
+    "Record the values to watch on a drive with a second person, and look at them afterwards."
+   ],
+   "live": [
+    "boost_want",
+    "boost_is",
+    "vgt_want",
+    "vgt_is",
+    "rpm"
+   ]
+  },
+  {
+   "codes": [
+    "P0401",
+    "P0400"
+   ],
+   "means": "Less exhaust gas is recirculated than the engine module expects.",
+   "related": [
+    "EGR",
+    "Intake"
+   ],
+   "causes": [
+    "Soot in the EGR valve or its cooler",
+    "A valve that sticks",
+    "An air mass sensor that reads wrongly",
+    "A leak in the intake"
+   ],
+   "checks": [
+    "Compare requested and actual EGR.",
+    "With the engine off and cold, look for loose plugs, chafed wires and split hoses near the part.",
+    "Record the values to watch on a drive with a second person, and look at them afterwards."
+   ],
+   "live": [
+    "egr_want",
+    "egr_is",
+    "egr_err",
+    "egr_cmd",
+    "egr_err2",
+    "maf"
+   ]
+  },
+  {
+   "codes": [
+    "P0402"
+   ],
+   "means": "More exhaust gas is recirculated than the engine module expects.",
+   "related": [
+    "EGR"
+   ],
+   "causes": [
+    "An EGR valve that does not close",
+    "An air mass sensor that reads too low"
+   ],
+   "checks": [
+    "Compare requested and actual EGR at idle.",
+    "With the engine off and cold, look for loose plugs, chafed wires and split hoses near the part."
+   ],
+   "live": [
+    "egr_want",
+    "egr_is",
+    "egr_err",
+    "maf"
+   ]
+  },
+  {
+   "codes": [
+    "P0403",
+    "P0404",
+    "P0405",
+    "P0406",
+    "P0409"
+   ],
+   "means": "The electrical side of the EGR valve or its position sensor is out of range.",
+   "related": [
+    "EGR",
+    "Wiring"
+   ],
+   "causes": [
+    "A plug or wire at the valve",
+    "The valve's motor or position sensor"
+   ],
+   "checks": [
+    "With the engine off and cold, look for loose plugs, chafed wires and split hoses near the part.",
+    "Note when it comes back: a code that returns at once is a different matter from one that shows up once a month."
+   ],
+   "live": [
+    "egr_want",
+    "egr_is",
+    "volts"
+   ]
+  },
+  {
+   "codes": [
+    "P2002",
+    "P2003"
+   ],
+   "means": "The particulate filter does not hold back as much as it should, or its pressure drop is too low.",
+   "related": [
+    "Particulate filter",
+    "Exhaust"
+   ],
+   "causes": [
+    "A cracked or missing filter",
+    "A pressure hose that is split or has come off",
+    "A pressure difference sensor that reads wrongly"
+   ],
+   "checks": [
+    "Look at the two thin hoses of the pressure sensor.",
+    "Compare the pressure difference at idle and at a higher engine speed: it should rise.",
+    "Note when it comes back: a code that returns at once is a different matter from one that shows up once a month."
+   ],
+   "live": [
+    "dpf_dp",
+    "dpf_t_in",
+    "dpf_t_out"
+   ]
+  },
+  {
+   "codes": [
+    "P2463",
+    "P242F"
+   ],
+   "means": "The particulate filter holds more soot or ash than the engine module allows.",
+   "related": [
+    "Particulate filter",
+    "EGR",
+    "Fuel injection"
+   ],
+   "causes": [
+    "Many short trips, so that the filter never finishes burning clean",
+    "Regenerations that were interrupted",
+    "An underlying fault that makes more soot, such as low boost or an EGR fault",
+    "Ash after a high mileage, which burning does not remove"
+   ],
+   "checks": [
+    "Look for other codes first: the engine module may refuse to regenerate while they are there.",
+    "See how near the next regeneration is, and whether one runs.",
+    "Follow the owner's manual on what to do when the filter is full. Do not force a regeneration at a standstill: the exhaust gets hot enough to start a fire."
+   ],
+   "live": [
+    "regen_due",
+    "regen_on",
+    "dpf_dp",
+    "dpf_t_in",
+    "regen_dist",
+    "regen_time"
+   ]
+  },
+  {
+   "codes": [
+    "P2458",
+    "P2459"
+   ],
+   "means": "Regeneration of the particulate filter lasts too long or comes too often.",
+   "related": [
+    "Particulate filter"
+   ],
+   "causes": [
+    "Short trips",
+    "Something that makes too much soot",
+    "Exhaust temperature that does not get high enough"
+   ],
+   "checks": [
+    "Look for other codes about boost, EGR or exhaust temperature.",
+    "Record the values to watch on a drive with a second person, and look at them afterwards."
+   ],
+   "live": [
+    "regen_dist",
+    "regen_time",
+    "regen_due",
+    "egt1",
+    "dpf_t_in"
+   ]
+  },
+  {
+   "codes": [
+    "P2452",
+    "P2453",
+    "P2454",
+    "P2455"
+   ],
+   "means": "The sensor for the pressure difference across the particulate filter is out of range.",
+   "related": [
+    "Particulate filter",
+    "Wiring"
+   ],
+   "causes": [
+    "The sensor or its plug",
+    "Hoses that are blocked, split or swapped"
+   ],
+   "checks": [
+    "Look at both hoses from end to end.",
+    "With the ignition on and the engine off the difference should be near zero."
+   ],
+   "live": [
+    "dpf_dp"
+   ]
+  },
+  {
+   "codes": [
+    "P0087",
+    "P0093"
+   ],
+   "means": "The pressure in the fuel rail is too low.",
+   "related": [
+    "Fuel supply",
+    "Fuel injection"
+   ],
+   "causes": [
+    "A clogged fuel filter",
+    "Low fuel, or air in the fuel",
+    "A leak",
+    "The high pressure pump or its regulator",
+    "An injector that returns too much fuel"
+   ],
+   "checks": [
+    "Is there enough fuel, and was the right kind filled in?",
+    "Look and smell for a leak, with the engine off. Never feel for a leak at a running engine: the pressure can inject fuel through the skin.",
+    "Compare requested and actual pressure under load."
+   ],
+   "live": [
+    "rail_want",
+    "rail_is",
+    "rail_diff",
+    "rail",
+    "rail_abs",
+    "load",
+    "rpm"
+   ]
+  },
+  {
+   "codes": [
+    "P0088"
+   ],
+   "means": "The pressure in the fuel rail is too high.",
+   "related": [
+    "Fuel injection"
+   ],
+   "causes": [
+    "The pressure regulator or its wiring",
+    "A pressure sensor that reads wrongly",
+    "A blocked return line"
+   ],
+   "checks": [
+    "Compare requested and actual pressure.",
+    "Note when it comes back: a code that returns at once is a different matter from one that shows up once a month."
+   ],
+   "live": [
+    "rail_want",
+    "rail_is",
+    "rail_diff",
+    "rail",
+    "rail_abs"
+   ]
+  },
+  {
+   "codes": [
+    "P0190",
+    "P0191",
+    "P0192",
+    "P0193"
+   ],
+   "means": "The fuel rail pressure sensor is out of range or not believable.",
+   "related": [
+    "Fuel injection",
+    "Wiring"
+   ],
+   "causes": [
+    "The sensor's plug or wiring",
+    "The sensor"
+   ],
+   "checks": [
+    "With the engine off and cold, look for loose plugs, chafed wires and split hoses near the part.",
+    "Note when it comes back: a code that returns at once is a different matter from one that shows up once a month."
+   ],
+   "live": [
+    "rail_is",
+    "rail",
+    "rail_abs",
+    "volts"
+   ]
+  },
+  {
+   "codes": [
+    "P0201",
+    "P0202",
+    "P0203",
+    "P0204",
+    "P0205"
+   ],
+   "means": "The electrical circuit of an injector is faulty. The last digit is the cylinder.",
+   "related": [
+    "Fuel injection",
+    "Wiring"
+   ],
+   "causes": [
+    "The injector's plug or wiring",
+    "The injector",
+    "Its driver in the engine module"
+   ],
+   "checks": [
+    "Leave this to a workshop: injectors work at a high voltage and are under high fuel pressure.",
+    "Note when it comes back: a code that returns at once is a different matter from one that shows up once a month."
+   ],
+   "live": [
+    "rpm",
+    "load"
+   ]
+  },
+  {
+   "codes": [
+    "P0300",
+    "P0301",
+    "P0302",
+    "P0303",
+    "P0304",
+    "P0305"
+   ],
+   "means": "The engine module noticed that a cylinder does not contribute as it should. The last digit is the cylinder, 0 means several.",
+   "related": [
+    "Fuel injection",
+    "Engine"
+   ],
+   "causes": [
+    "An injector",
+    "Low compression",
+    "Air in the fuel"
+   ],
+   "checks": [
+    "Is it there only when cold, or always?",
+    "Look for fuel pressure or injector codes set at the same time."
+   ],
+   "live": [
+    "rpm",
+    "load",
+    "rail_diff"
+   ]
+  },
+  {
+   "codes": [
+    "P0101",
+    "P0102",
+    "P0103",
+    "P0100"
+   ],
+   "means": "The air mass sensor is out of range or does not fit the other values.",
+   "related": [
+    "Intake"
+   ],
+   "causes": [
+    "A dirty sensor or air filter",
+    "A leak between the sensor and the turbo",
+    "The plug or wiring"
+   ],
+   "checks": [
+    "With the engine off and cold, look for loose plugs, chafed wires and split hoses near the part.",
+    "Check that the air filter is seated and clean.",
+    "Record the values to watch on a drive with a second person, and look at them afterwards."
+   ],
+   "live": [
+    "maf",
+    "map",
+    "rpm",
+    "load"
+   ]
+  },
+  {
+   "codes": [
+    "P0106",
+    "P0107",
+    "P0108",
+    "P0236",
+    "P0237",
+    "P0238"
+   ],
+   "means": "A pressure sensor of the intake is out of range or not believable.",
+   "related": [
+    "Intake",
+    "Wiring"
+   ],
+   "causes": [
+    "Soot on the sensor",
+    "The plug or wiring",
+    "The sensor"
+   ],
+   "checks": [
+    "With the engine off, manifold and barometric pressure should be nearly the same.",
+    "With the engine off and cold, look for loose plugs, chafed wires and split hoses near the part."
+   ],
+   "live": [
+    "map",
+    "baro",
+    "boost_is"
+   ]
+  },
+  {
+   "codes": [
+    "P0128"
+   ],
+   "means": "The coolant takes too long to get warm.",
+   "related": [
+    "Cooling"
+   ],
+   "causes": [
+    "A thermostat that stays open",
+    "Low coolant",
+    "A temperature sensor that reads wrongly",
+    "Very cold weather with little load"
+   ],
+   "checks": [
+    "Check the coolant level when the engine is cold. Never open a hot cooling system.",
+    "Record the coolant temperature from a cold start."
+   ],
+   "live": [
+    "coolant",
+    "ambient",
+    "oil_temp"
+   ]
+  },
+  {
+   "codes": [
+    "P0115",
+    "P0116",
+    "P0117",
+    "P0118"
+   ],
+   "means": "The coolant temperature sensor is out of range or not believable.",
+   "related": [
+    "Cooling",
+    "Wiring"
+   ],
+   "causes": [
+    "The sensor or its plug"
+   ],
+   "checks": [
+    "After a night outside, coolant, intake air and outside temperature should be close together."
+   ],
+   "live": [
+    "coolant",
+    "iat",
+    "ambient"
+   ]
+  },
+  {
+   "codes": [
+    "P0217"
+   ],
+   "means": "The engine got too hot.",
+   "related": [
+    "Cooling"
+   ],
+   "causes": [
+    "Low coolant",
+    "A fan or water pump that does not work",
+    "A blocked radiator"
+   ],
+   "checks": [
+    "Do not drive on. Let it cool down before anything is opened.",
+    "Check the coolant level when it is cold."
+   ],
+   "live": [
+    "coolant",
+    "oil_temp"
+   ]
+  },
+  {
+   "codes": [
+    "P0380",
+    "P0670",
+    "P0671",
+    "P0672",
+    "P0673",
+    "P0674",
+    "P0675",
+    "P0676"
+   ],
+   "means": "A glow plug, or the control of the glow plugs, is faulty.",
+   "related": [
+    "Cold start"
+   ],
+   "causes": [
+    "A worn glow plug",
+    "The glow plug control unit",
+    "Wiring"
+   ],
+   "checks": [
+    "Does the engine start badly when it is cold? In warm weather this is often not noticed."
+   ],
+   "live": [
+    "coolant",
+    "ambient"
+   ]
+  },
+  {
+   "codes": [
+    "P0420"
+   ],
+   "means": "The catalytic converter works less well than expected.",
+   "related": [
+    "Exhaust"
+   ],
+   "causes": [
+    "An aged converter",
+    "A leak in the exhaust",
+    "A sensor that reads wrongly"
+   ],
+   "checks": [
+    "Listen for a leak in the exhaust when the engine is cold.",
+    "Note when it comes back: a code that returns at once is a different matter from one that shows up once a month."
+   ],
+   "live": [
+    "egt1",
+    "egt2"
+   ]
+  },
+  {
+   "codes": [
+    "P0471",
+    "P0472",
+    "P0473",
+    "P0470"
+   ],
+   "means": "The exhaust pressure sensor is out of range or not believable.",
+   "related": [
+    "Exhaust"
+   ],
+   "causes": [
+    "Soot in the sensor's pipe",
+    "The sensor or its plug"
+   ],
+   "checks": [
+    "With the engine off and cold, look for loose plugs, chafed wires and split hoses near the part."
+   ],
+   "live": [
+    "dpf_dp"
+   ]
+  },
+  {
+   "codes": [
+    "P0544",
+    "P0545",
+    "P0546",
+    "P2031",
+    "P2032",
+    "P2033"
+   ],
+   "means": "An exhaust temperature sensor is out of range.",
+   "related": [
+    "Exhaust",
+    "Particulate filter"
+   ],
+   "causes": [
+    "The sensor, which ages from heat",
+    "Its plug or wiring"
+   ],
+   "checks": [
+    "After a cold night all exhaust temperatures should be close to the outside temperature.",
+    "With the engine off and cold, look for loose plugs, chafed wires and split hoses near the part."
+   ],
+   "live": [
+    "egt1",
+    "egt2",
+    "egt3",
+    "egt4",
+    "ambient"
+   ]
+  },
+  {
+   "codes": [
+    "P0560",
+    "P0561",
+    "P0562",
+    "P0563"
+   ],
+   "means": "The supply voltage of the module was not where it should be.",
+   "related": [
+    "Battery and charging",
+    "Wiring"
+   ],
+   "causes": [
+    "A weak battery",
+    "The alternator or its control",
+    "A poor connection at the battery or a ground point",
+    "A recent jump start"
+   ],
+   "checks": [
+    "Record the voltage with the engine off, at the start and with the engine running.",
+    "Look for loose or corroded battery terminals.",
+    "Codes like this often come in many modules at once after a low battery."
+   ],
+   "live": [
+    "volts",
+    "bat_v",
+    "bat_soc",
+    "bat_a",
+    "batt_adapter"
+   ]
+  },
+  {
+   "codes": [
+    "P0335",
+    "P0336",
+    "P0340",
+    "P0341"
+   ],
+   "means": "The signal of a crankshaft or camshaft sensor is missing or not believable.",
+   "related": [
+    "Engine",
+    "Wiring"
+   ],
+   "causes": [
+    "The sensor or its plug",
+    "Metal dust on the sensor",
+    "The timing of the engine"
+   ],
+   "checks": [
+    "If the engine runs unevenly or makes new noises, stop it and have it checked.",
+    "With the engine off and cold, look for loose plugs, chafed wires and split hoses near the part."
+   ],
+   "live": [
+    "rpm"
+   ]
+  },
+  {
+   "codes": [
+    "P0520",
+    "P0521",
+    "P0522",
+    "P0523",
+    "P0524"
+   ],
+   "means": "The oil pressure, or its sensor, is not where it should be.",
+   "related": [
+    "Lubrication"
+   ],
+   "causes": [
+    "Low oil",
+    "The sensor or its plug",
+    "Worn bearings or oil pump"
+   ],
+   "checks": [
+    "Check the oil level at once. If the oil pressure warning is on, stop the engine and do not start it again."
+   ],
+   "live": [
+    "oil_temp",
+    "rpm"
+   ]
+  },
+  {
+   "codes": [
+    "P20EE",
+    "P229F",
+    "P2200",
+    "P2201",
+    "P2202",
+    "P2203"
+   ],
+   "means": "The reduction of nitrogen oxides, or a NOx sensor, is not as expected.",
+   "related": [
+    "Exhaust",
+    "AdBlue"
+   ],
+   "causes": [
+    "A NOx sensor",
+    "Poor or old AdBlue",
+    "Deposits at its injector",
+    "An aged converter"
+   ],
+   "checks": [
+    "Is there enough AdBlue of the right kind?",
+    "The owner's manual says whether the car will refuse to start after some distance."
+   ],
+   "live": [
+    "nox1",
+    "nox2",
+    "def_level"
+   ]
+  },
+  {
+   "codes": [
+    "P203B",
+    "P203F",
+    "P204F",
+    "P20E8"
+   ],
+   "means": "The AdBlue system reports a problem with level, pressure or quality.",
+   "related": [
+    "AdBlue"
+   ],
+   "causes": [
+    "An empty tank",
+    "A level sensor",
+    "The pump or a blocked line"
+   ],
+   "checks": [
+    "Check the level and fill up with the right fluid."
+   ],
+   "live": [
+    "def_level"
+   ]
+  },
+  {
+   "codes": [
+    "P0601",
+    "P0602",
+    "P0603",
+    "P0604",
+    "P0605",
+    "P0606",
+    "P0607"
+   ],
+   "means": "The module reports a fault inside itself or in its software.",
+   "related": [
+    "Control module"
+   ],
+   "causes": [
+    "Low voltage while it was starting or being updated",
+    "The module"
+   ],
+   "checks": [
+    "Check battery and charging first.",
+    "Note when it comes back: a code that returns at once is a different matter from one that shows up once a month."
+   ],
+   "live": [
+    "volts",
+    "bat_v"
+   ]
+  },
+  {
+   "codes": [
+    "P0700"
+   ],
+   "means": "The gearbox module asks the engine module to turn on the warning lamp. The actual fault is stored in the gearbox module.",
+   "related": [
+    "Gearbox"
+   ],
+   "causes": [
+    "See the codes of the gearbox module"
+   ],
+   "checks": [
+    "Run a full scan, so that the gearbox module is read too."
+   ],
+   "live": [
+    "tcm_t",
+    "tcm_gear"
+   ]
+  },
+  {
+   "codes": [
+    "P0730",
+    "P0731",
+    "P0732",
+    "P0733",
+    "P0734",
+    "P0735",
+    "P0736"
+   ],
+   "means": "The ratio of the gearbox does not fit the gear that is engaged.",
+   "related": [
+    "Gearbox"
+   ],
+   "causes": [
+    "Low or old oil",
+    "A valve in the gearbox",
+    "Worn clutches"
+   ],
+   "checks": [
+    "Have it looked at soon: driving on can make it worse.",
+    "Record the values to watch on a drive with a second person, and look at them afterwards."
+   ],
+   "live": [
+    "tcm_want",
+    "tcm_is",
+    "tcm_gear",
+    "tcm_t"
+   ]
+  },
+  {
+   "codes": [
+    "P0218"
+   ],
+   "means": "The gearbox oil got too hot.",
+   "related": [
+    "Gearbox",
+    "Cooling"
+   ],
+   "causes": [
+    "Heavy towing or long hill starts",
+    "Low oil",
+    "A blocked cooler"
+   ],
+   "checks": [
+    "Stop and let it cool down in P with the engine idling, as the owner's manual describes."
+   ],
+   "live": [
+    "tcm_t",
+    "coolant"
+   ]
+  }
+ ],
+ "families": [
+  {
+   "prefix": "P00",
+   "means": "A fault in the control of fuel and air, or their extra sensors.",
+   "related": [
+    "Engine",
+    "Intake"
+   ],
+   "causes": [
+    "A sensor, its plug or wiring",
+    "A leak",
+    "The part that is controlled"
+   ],
+   "checks": [
+    "With the engine off and cold, look for loose plugs, chafed wires and split hoses near the part.",
+    "Note when it comes back: a code that returns at once is a different matter from one that shows up once a month."
+   ],
+   "live": [
+    "rpm",
+    "load"
+   ]
+  },
+  {
+   "prefix": "P01",
+   "means": "A fault in measuring fuel or air.",
+   "related": [
+    "Intake",
+    "Fuel supply"
+   ],
+   "causes": [
+    "A sensor, its plug or wiring",
+    "A leak in the intake"
+   ],
+   "checks": [
+    "With the engine off and cold, look for loose plugs, chafed wires and split hoses near the part.",
+    "Note when it comes back: a code that returns at once is a different matter from one that shows up once a month."
+   ],
+   "live": [
+    "maf",
+    "map",
+    "iat",
+    "coolant"
+   ]
+  },
+  {
+   "prefix": "P02",
+   "means": "A fault in fuel injection or boost.",
+   "related": [
+    "Fuel injection",
+    "Turbo"
+   ],
+   "causes": [
+    "A plug or wire",
+    "An injector or actuator"
+   ],
+   "checks": [
+    "With the engine off and cold, look for loose plugs, chafed wires and split hoses near the part.",
+    "Note when it comes back: a code that returns at once is a different matter from one that shows up once a month."
+   ],
+   "live": [
+    "rail_diff",
+    "boost_diff",
+    "rpm"
+   ]
+  },
+  {
+   "prefix": "P03",
+   "means": "A fault in combustion, in the crankshaft or camshaft signal, or in glowing.",
+   "related": [
+    "Engine"
+   ],
+   "causes": [
+    "A sensor, its plug or wiring",
+    "A cylinder that does not work as it should"
+   ],
+   "checks": [
+    "With the engine off and cold, look for loose plugs, chafed wires and split hoses near the part.",
+    "Note when it comes back: a code that returns at once is a different matter from one that shows up once a month."
+   ],
+   "live": [
+    "rpm",
+    "load"
+   ]
+  },
+  {
+   "prefix": "P04",
+   "means": "A fault in emission control.",
+   "related": [
+    "EGR",
+    "Exhaust"
+   ],
+   "causes": [
+    "Soot or deposits",
+    "A sensor, its plug or wiring"
+   ],
+   "checks": [
+    "With the engine off and cold, look for loose plugs, chafed wires and split hoses near the part.",
+    "Note when it comes back: a code that returns at once is a different matter from one that shows up once a month."
+   ],
+   "live": [
+    "egr_want",
+    "egr_is",
+    "dpf_dp"
+   ]
+  },
+  {
+   "prefix": "P05",
+   "means": "A fault in speed, idle or auxiliary inputs.",
+   "related": [
+    "Engine",
+    "Battery and charging"
+   ],
+   "causes": [
+    "A sensor or switch",
+    "Supply voltage"
+   ],
+   "checks": [
+    "With the engine off and cold, look for loose plugs, chafed wires and split hoses near the part.",
+    "Note when it comes back: a code that returns at once is a different matter from one that shows up once a month."
+   ],
+   "live": [
+    "volts",
+    "speed",
+    "rpm"
+   ]
+  },
+  {
+   "prefix": "P06",
+   "means": "A fault inside a control module or in one of its outputs.",
+   "related": [
+    "Control module"
+   ],
+   "causes": [
+    "Supply voltage",
+    "The module or its software"
+   ],
+   "checks": [
+    "Check battery and charging first.",
+    "Note when it comes back: a code that returns at once is a different matter from one that shows up once a month."
+   ],
+   "live": [
+    "volts"
+   ]
+  },
+  {
+   "prefix": "P07",
+   "means": "A fault in the gearbox.",
+   "related": [
+    "Gearbox"
+   ],
+   "causes": [
+    "Oil level or condition",
+    "A sensor or valve in the gearbox"
+   ],
+   "checks": [
+    "Note when it comes back: a code that returns at once is a different matter from one that shows up once a month.",
+    "Run a full scan, so that the gearbox module is read too."
+   ],
+   "live": [
+    "tcm_t",
+    "tcm_gear"
+   ]
+  },
+  {
+   "prefix": "P2",
+   "means": "A fault of the engine or its emission control, from the newer part of the standard's list.",
+   "related": [
+    "Engine",
+    "Exhaust"
+   ],
+   "causes": [
+    "A sensor, its plug or wiring",
+    "The part that the title names"
+   ],
+   "checks": [
+    "With the engine off and cold, look for loose plugs, chafed wires and split hoses near the part.",
+    "Note when it comes back: a code that returns at once is a different matter from one that shows up once a month."
+   ],
+   "live": [
+    "rpm",
+    "load"
+   ]
+  },
+  {
+   "prefix": "P3",
+   "means": "A fault of the engine, from the newest part of the standard's list.",
+   "related": [
+    "Engine"
+   ],
+   "causes": [
+    "The part that the title names"
+   ],
+   "checks": [
+    "With the engine off and cold, look for loose plugs, chafed wires and split hoses near the part.",
+    "Note when it comes back: a code that returns at once is a different matter from one that shows up once a month."
+   ],
+   "live": []
+  },
+  {
+   "prefix": "P0",
+   "means": "A fault of the engine or gearbox.",
+   "related": [
+    "Engine",
+    "Gearbox"
+   ],
+   "causes": [
+    "The part that the title names"
+   ],
+   "checks": [
+    "With the engine off and cold, look for loose plugs, chafed wires and split hoses near the part.",
+    "Note when it comes back: a code that returns at once is a different matter from one that shows up once a month."
+   ],
+   "live": []
+  },
+  {
+   "prefix": "U0",
+   "means": "A module does not hear from another one, or gets something from it that it cannot use.",
+   "related": [
+    "Network",
+    "Battery and charging"
+   ],
+   "causes": [
+    "A module that had no power or was still starting",
+    "Low battery voltage",
+    "A plug or wire of the network",
+    "The module that is not heard"
+   ],
+   "checks": [
+    "See in the module list whether the module that is named answers now.",
+    "Check battery and charging: low voltage makes many modules complain about each other.",
+    "Codes that only one module has point to that module; the same code in many points to the one they name."
+   ],
+   "live": [
+    "volts",
+    "bat_v",
+    "link_lost"
+   ]
+  },
+  {
+   "prefix": "U3",
+   "means": "A fault in a module's software, supply or network connection.",
+   "related": [
+    "Network",
+    "Battery and charging"
+   ],
+   "causes": [
+    "A module that had no power or was still starting",
+    "Low battery voltage",
+    "A plug or wire of the network",
+    "The module that is not heard"
+   ],
+   "checks": [
+    "See in the module list whether the module that is named answers now.",
+    "Check battery and charging: low voltage makes many modules complain about each other.",
+    "Codes that only one module has point to that module; the same code in many points to the one they name."
+   ],
+   "live": [
+    "volts",
+    "bat_v"
+   ]
+  },
+  {
+   "prefix": "C0",
+   "means": "A fault in brakes, steering or suspension.",
+   "related": [
+    "Brakes",
+    "Steering"
+   ],
+   "causes": [
+    "A sensor, its plug or wiring",
+    "Damage or dirt at a wheel sensor"
+   ],
+   "checks": [
+    "If a brake or steering warning is on, do not drive until it has been checked.",
+    "With the engine off and cold, look for loose plugs, chafed wires and split hoses near the part."
+   ],
+   "live": []
+  },
+  {
+   "prefix": "B0",
+   "means": "A fault in the body, airbags or comfort systems.",
+   "related": [
+    "Body"
+   ],
+   "causes": [
+    "A plug or wire",
+    "The part that the title names"
+   ],
+   "checks": [
+    "Leave everything about airbags and belt tensioners to a workshop: they can go off.",
+    "Note when it comes back: a code that returns at once is a different matter from one that shows up once a month."
+   ],
+   "live": []
+  }
+ ]
+}
