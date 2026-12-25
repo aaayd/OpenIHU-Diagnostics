@@ -137,6 +137,33 @@ int pl_adapters(pl_net_fn fn, void *ctx)
   return rc;
 }
 
+/* GetTcpTable: a count, then state, address, port, remote address, remote port; GetUdpTable: address, port. Ports are in network order */
+int pl_sockets(pl_sock_fn fn, void *ctx)
+{
+  typedef DWORD (*tabfn)(void *, DWORD *, BOOL);
+  HANDLE m = LoadLibraryW(L"iphlpapi.dll");
+  int k, rc = -1;
+  for (k = 0; m && k < 2; k++) {
+    tabfn tab = (tabfn)GetProcAddressW(m, k ? L"GetUdpTable" : L"GetTcpTable");
+    DWORD sz = 0, i, row = k ? 2 : 5;
+    u32 *b;
+    if (!tab) continue;
+    tab(0, &sz, 1);
+    sz += 2000;                                       /* room for some that are opened meanwhile */
+    if (sz > 262144 || !(b = pl_alloc(sz))) continue;
+    if (tab(b, &sz, 1) == 0) {
+      rc = 0;
+      for (i = 0; i < b[0] && i < 500; i++) {
+        const u32 *r = b + 1 + i * row;
+#define PORT(v) (((v) & 0xffu) << 8 | ((v) >> 8 & 0xffu))
+        if (k) fn(ctx, 1, r[0], PORT(r[1]), 0, 0, 0); else fn(ctx, 0, r[1], PORT(r[2]), r[3], PORT(r[4]), r[0]);
+      }
+    }
+    pl_free(b);
+  }
+  return rc;
+}
+
 /* HKLM\Drivers\Active\<n>: the device manager's list of what is loaded, with "Name" (as in COM1:) and "Key" */
 int pl_drivers(pl_drv_fn fn, void *ctx)
 {

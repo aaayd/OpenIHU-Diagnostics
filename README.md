@@ -8,22 +8,28 @@ Fault codes, live values and reports on the screen of a Volvo with a Sensus head
 
 > [!WARNING]
 > Volvo [warns](https://static.nhtsa.gov/odi/tsbs/2017/MC-10130194-9999.pdf) that devices in the OBD socket can cause warnings and
-> fault codes, for example about stability control. Take the adapter out when you are done, and if a warning appears.
+> fault codes, for example about stability control. If you use an adapter, take it out when you are done, or if a warning appears.
 
-## What you need
+## Nothing to plug in, if the car lets it
 
-- A head unit with [Homebrew](https://github.com/aaayd/SPAppstore), IHU 3.2.
-- A **Wi-Fi OBD adapter with an ELM327 chip**, or a good copy of one, in the socket under the dashboard. The head unit cannot see
-  the car's networks by itself. Bluetooth and USB adapters do not work.
+The head unit is wired to the car's connectivity module (VCM), and workshop tools reach the car's modules with the standard
+"diagnostics over IP". The app asks the VCM for exactly that, from the inside.
 
-Without an adapter you can look at the head unit itself, and try the rest with the built-in simulation.
+**Whether the VCM answers the head unit is not known.** Nobody has published a try. What is known: the module is the head unit's
+gateway at `198.18.32.1`, and apps can get through the unit's firewall. If it does not answer, open **Connect**, then **Check what
+this unit can reach**: it writes to a USB stick what the module said, and which functions of the unit's own programs give values
+of the car. That shows whether there is another way in.
+
+The app also works with a Wi-Fi OBD adapter (ELM327) in the socket under the dashboard, for cars where the built-in way does not
+work. Volvo's warning above is about such adapters.
+
+You need a head unit with [Homebrew](https://github.com/aaayd/SPAppstore), IHU 3.2.
 
 ## Install
 
 1. In Homebrew open **Repositories**, choose `aaayd/SPAppstore-Repo`, then **Branch**, and pick `beta`.
 2. Install **OpenIHU Diagnostics** from the app list.
-3. Put the adapter in, switch the ignition on, and join the adapter's Wi-Fi in the unit's settings.
-4. Open the app and tap **Connect**. Most adapters are at `192.168.0.10`, port `35000`.
+3. Switch the ignition on, open the app, and tap **Connect**. Once that has worked, the app connects by itself when you open it.
 
 ## What it does
 
@@ -52,7 +58,6 @@ unless you choose otherwise.
 - A maker's own fault codes are shown as they are. Their meaning is not public.
 - While the car moves the app is locked; recording goes on. It can only know this if the car reports its speed.
 - It cannot see what happens while the head unit is off, such as current drawn overnight.
-- Diagnostics over IP is there to try. It is not known whether a Volvo's gateway can be reached this way.
 
 ## Build
 

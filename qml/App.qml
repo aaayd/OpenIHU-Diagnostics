@@ -21,6 +21,7 @@ Item {
     property var held: ({})                       // how many items show a value
     property var modules: []
     property var sticks: []
+    property bool opened: false
     property var last: null                       // the last scan of this session, whole
     property string lastFile: ""
     property bool on: s !== null && s.phase === "on"
@@ -94,6 +95,10 @@ Item {
             var ended = s && s.scan.kind !== "" && o.scan.kind === "" ? o.scan.last : ""
             misses = 0; s = o
             if (fresh) loadMeta()
+            if (!opened) {                        // the built-in way has worked in this car before: no need to ask
+                opened = true
+                if (!tile && o.settings.accepted === 1 && o.settings.worked === 1 && o.settings.way === 2 && o.phase === "off") post("connect", { kind: "doip", ip: "", port: 0 })
+            }
             if (o.scan.file !== lastFile) loadLast()
             if (ended === "done") say("The scan is complete.")
             else if (ended === "stopped") say("The scan was stopped. What had been read is kept.")

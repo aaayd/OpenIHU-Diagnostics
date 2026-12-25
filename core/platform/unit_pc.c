@@ -40,6 +40,8 @@ int pl_processes(pl_proc_fn fn, void *ctx)
   return 0;
 }
 
-int pl_adapters(pl_net_fn fn, void *ctx) { fn(ctx, "loopback", "PC test build", 24, "127.0.0.1", "255.0.0.0", "0.0.0.0"); return 0; }
+const char *pl_test_gateway = "0.0.0.0";
+int pl_adapters(pl_net_fn fn, void *ctx) { fn(ctx, "loopback", "PC test build", 24, "127.0.0.1", "255.0.0.0", pl_test_gateway); return 0; }
+int pl_sockets(pl_sock_fn fn, void *ctx) { fn(ctx, 0, 0x0100007Fu, 47120, 0, 0, 2); return 0; }
 int pl_drivers(pl_drv_fn fn, void *ctx) { (void)fn; (void)ctx; return -1; }
 #endif

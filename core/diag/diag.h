@@ -71,6 +71,12 @@ void modules_json(st_buf *b);
 void signals_json(st_buf *b, const char *only);        /* only: ids separated by commas, 0: all */
 void graph_json(st_buf *b, const char *ids, u32 span_s);
 void found_json(st_buf *b);
+const char *vehicle_check(const char *stick, int files);      /* stick 0: starts the check; else writes its result there */
+void check_run(void);                                  /* check.c, on the vehicle thread */
+void check_save(const char *stick, int files);
+void check_begin(void);
+int check_done(void);
+void check_json(st_buf *b);
 
 /* for scan.c, on the vehicle thread */
 int ask(u32 to, const u8 *req, u32 n, lk_answers *a);
@@ -137,7 +143,8 @@ void trends_json(st_buf *b);
 typedef struct {
   char theme[8], temp[4], pressure[4], distance[4];    /* auto light dark; C F; bar kPa psi; km mi */
   u32 text_scale;                                      /* percent */
-  char ip[20]; u32 port, link;                         /* the last adapter */
+  char ip[20]; u32 port, link;                         /* the last OBD adapter; the last way: LINK_ELM or LINK_DOIP */
+  u32 worked;                                          /* the built-in way has worked: connect when the app is opened */
   u32 rate;                                            /* 0 gentle, 1 normal, 2 fast */
   u32 modules_moving;                                  /* 1: ask Volvo's own identifiers while driving too */
   u32 idle_min;                                        /* disconnect after so long with the engine off */

@@ -13,7 +13,9 @@ cars other than yours. None of it has been confirmed on a car with this app yet.
 | Titles of standardised codes | [OBDex](https://github.com/foerbsnavi/OBDex) | Close to the SAE wording. A maker's own codes have no public titles: the app says so and does not guess. |
 | Causes, checks and "values to watch" | written for this project (`tools/make-guide.py`, version in the file) | General knowledge, no Volvo procedure and no Volvo limits |
 | Commands of the adapter | [ELM327 data sheet 2.2](https://www.elmelectronics.com/wp-content/uploads/2017/01/ELM327DS.pdf) | Many cheap adapters are copies that lack some commands. The app checks what they answer. |
-| Diagnostics over IP | ISO 13400, by [python-doipclient's description](https://python-doipclient.readthedocs.io/en/latest/automotive_ethernet.html) | Tried against a simulator. Whether a Volvo's gateway can be reached from the head unit is not known. |
+| Diagnostics over IP | ISO 13400, by [python-doipclient's description](https://python-doipclient.readthedocs.io/en/latest/automotive_ethernet.html) | Tried against a simulator. [One report](https://github.com/jacobschaer/python-doipclient/issues/2) has it working on an SPA car, from the OBD socket, with the tester address used here. The two forms of the opening request are from the standard and from [polestar-diag's recordings](https://github.com/martti/polestar-diag) of a Polestar 2. |
+| The connectivity module (VCM) is wired to the head unit, at 198.18.32.1 | SPAppstore's log from a car (`docs/network-requirements.md` there); [vcm-simulator](https://github.com/sls13n/vcm-simulator) | Seen on a car |
+| The VCM answers diagnostics on that wire | nobody has published a try | **Not known.** The app's check finds out |
 | Devices in the OBD socket can cause warnings and codes | Volvo's bulletin TJ 36559: [NHTSA MC-10130194](https://static.nhtsa.gov/odi/tsbs/2017/MC-10130194-9999.pdf), [MC-10157856](https://static.nhtsa.gov/odi/tsbs/2018/MC-10157856-9999.pdf) | Volvo |
 | The head unit itself | [Homebrew / SPAppstore](https://github.com/aaayd/SPAppstore), [sensus-ihu](https://github.com/sls13n/sensus-ihu) | Homebrew runs on cars |
 

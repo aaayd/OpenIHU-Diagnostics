@@ -17,6 +17,8 @@ s.tap("accept", 1.5)
 check("and only once", not s.says("Before you start") and state()["settings"]["accepted"] == 1)
 
 s.tap("link")
+check("nothing to plug in is what it starts with", s.says("Nothing to plug in"), s.texts())
+s.tap("chip:elm")
 check("the connection page repeats the warning", s.says("take the adapter out"))
 s.tap("ip")
 for _ in range(14):

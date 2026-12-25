@@ -17,22 +17,52 @@ static void head(u8 *h, u32 type, u32 len)
 
 static u32 be16(const u8 *p) { return (u32)p[0] << 8 | p[1]; }
 
+/* ---- who could be asked: the gateways of the networks this unit is in. In the car's own network (198.18.x.x) that is
+ * the connectivity module; SPAppstore's log from a car has it at 198.18.32.1. */
+typedef struct { u32 *ip; u32 n, cap; } hosts;
+
+static void host_add(hosts *h, u32 ip)
+{
+  u32 i;
+  if (!ip || ip == 0xFFFFFFFFu) return;
+  for (i = 0; i < h->n; i++) if (h->ip[i] == ip) return;
+  if (h->n < h->cap) h->ip[h->n++] = ip;
+}
+
+static void host_one(void *ctx, const char *name, const char *what, u32 type, const char *ip, const char *mask, const char *gateway)
+{
+  hosts *h = ctx;
+  u32 g;
+  (void)name; (void)what; (void)type; (void)ip; (void)mask;
+  if (pl_parse_ip(gateway, &g)) host_add(h, g);
+}
+
+u32 doip_hosts(u32 *ip, u32 cap)
+{
+  hosts h = { ip, 0, cap };
+  pl_adapters(host_one, &h);
+#ifdef ST_IHU
+  { u32 a; if (pl_parse_ip("198.18.32.1", &a)) host_add(&h, a); }
+#endif
+  return h.n;
+}
+
 int doip_search(u32 also, doip_found *f, u32 cap, char *why, u32 whycap)
 {
   u8 q[8], b[256];
-  u32 n = 0, t0, from = 0, i, bad = 0;
+  u32 n = 0, t0, from = 0, i, k, bad = 0, to[12], tos;
   int s, r;
   if (pl_allow_out(0, DOIP_PORT, 1)) pl_log("doip: the firewall rule for the search could not be set; trying all the same");
   s = pl_udp_open();
   if (s < 0) { pl_allow_end(); st_copy(why, whycap, "This unit's network cannot send the search."); return -1; }
-  head(q, 0x0001, 0);                                  /* vehicle identification request */
-  r = pl_udp_send(s, 0xFFFFFFFFu, DOIP_PORT, q, 8);     /* everyone on this network */
-  if (also && !pl_udp_send(s, also, DOIP_PORT, q, 8)) r = 0;
-#ifdef ST_IHU
-  /* the connectivity module's address on the unit's internal network, from a public description of that network. Whether
-   * it answers here is not known; asking costs nothing */
-  if (pl_parse_ip("198.18.32.1", &i) && !pl_udp_send(s, i, DOIP_PORT, q, 8)) r = 0;
-#endif
+  to[0] = 0xFFFFFFFFu;                                 /* everyone on this network */
+  tos = 1 + doip_hosts(to + 1, 8);
+  if (also) to[tos++] = also;
+  for (r = -1, k = 0; k < 2; k++) {                    /* vehicle identification request: with version 2, and with FF, "any", as recorded testers send it */
+    head(q, 0x0001, 0);
+    if (k) { q[0] = 0xFF; q[1] = 0x00; }
+    for (i = 0; i < tos; i++) if (!pl_udp_send(s, to[i], DOIP_PORT, q, 8)) r = 0;
+  }
   if (r) {
     pl_closesock(s);
     pl_allow_end();
@@ -97,26 +127,26 @@ static void doip_close(void)
   pl_allow_end();
 }
 
-static int doip_open(u32 ip, u16 port, char *why, u32 cap)
+/* asks to be let in. n: 11 with the maker's four bytes, as recorded from a tester, or 7 without them. 1: not in this form */
+static int doip_enter(u32 ip, u16 port, u32 n, char *why, u32 cap)
 {
-  u8 m[15], b[64];
+  u8 m[19], b[64];
   char reason[200];
   u32 len = 0, t0;
   int t;
-  if (!port) port = DOIP_PORT;
   if (pl_allow_out(ip, port, 0)) pl_log("doip: the firewall rule could not be set; trying all the same");
   g_s = pl_connect(ip, port, 5000, reason, sizeof reason);
   if (g_s < 0) { st_fmt(why, cap, "The vehicle's gateway could not be reached. %s", reason); pl_allow_end(); return -1; }
   memset(m, 0, sizeof m);
-  head(m, 0x0005, 7);                                  /* routing activation, default type */
+  head(m, 0x0005, n);                                  /* routing activation, default type */
   m[8] = (u8)(TESTER >> 8); m[9] = (u8)TESTER;
   t0 = pl_ticks();
-  if (pl_send(g_s, m, 15)) { st_copy(why, cap, "The gateway closed the connection at once."); doip_close(); return -1; }
+  if (pl_send(g_s, m, 8 + n)) { st_copy(why, cap, "The gateway closed the connection at once."); doip_close(); return 1; }
   do t = message(b, sizeof b, &len, t0, 3000); while (t >= 0 && t != 0x0006 && t != 0x0000);
   if (t != 0x0006 || len < 5) {
     st_fmt(why, cap, t < 0 ? "The gateway did not answer the request to open diagnostics: %s." : "The gateway refused the request to open diagnostics.", lk_why(t));
     doip_close();
-    return -1;
+    return t == LK_STOPPED ? -1 : 1;
   }
   if (b[4] != 0x10) {
     st_fmt(why, cap, "The gateway did not let this app in (routing activation code 0x%02x%s).", (u32)b[4],
@@ -127,6 +157,15 @@ static int doip_open(u32 ip, u16 port, char *why, u32 cap)
   g_gate = be16(b + 2);
   link_say("DoIP gateway 0x%04x", g_gate);
   return 0;
+}
+
+static int doip_open(u32 ip, u16 port, char *why, u32 cap)
+{
+  int r;
+  if (!port) port = DOIP_PORT;
+  r = doip_enter(ip, port, 11, why, cap);
+  if (r == 1) r = doip_enter(ip, port, 7, why, cap);
+  return r ? -1 : 0;
 }
 
 static int doip_request(u32 to, const u8 *req, u32 n, lk_answers *out, u32 timeout_ms)

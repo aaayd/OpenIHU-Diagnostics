@@ -101,9 +101,9 @@ class Car:
         return bytes([0x7F, q[0], 0x11])
 
 
-def listen(kind=socket.SOCK_STREAM, port=0):
+def listen(kind=socket.SOCK_STREAM, port=0, host="127.0.0.1"):
     s = socket.socket(socket.AF_INET, kind)
-    s.bind(("127.0.0.1", port))
+    s.bind((host, port))
     if kind == socket.SOCK_STREAM:
         s.listen(4)
     return s
@@ -242,12 +242,13 @@ class Elm:
 class Doip:
     """a DoIP gateway on port .port, and its answer to the search on UDP 13400 if that port is free"""
 
-    def __init__(self, car, code=0x10):
-        self.car, self.code, self.sock, self.live = car, code, listen(), []
+    def __init__(self, car, code=0x10, host="127.0.0.1", port=0, forms=(7, 11)):
+        """forms: the lengths of the request to be let in that it takes; it hangs up on others"""
+        self.car, self.code, self.sock, self.live, self.forms, self.asked = car, code, listen(socket.SOCK_STREAM, port, host), [], forms, []
         self.port = self.sock.getsockname()[1]
         threading.Thread(target=self.serve, daemon=True).start()
         try:
-            self.udp = listen(socket.SOCK_DGRAM, 13400)
+            self.udp = listen(socket.SOCK_DGRAM, 13400, host)
             threading.Thread(target=self.found, daemon=True).start()
         except OSError:
             self.udp = None
@@ -290,6 +291,10 @@ class Doip:
                 kind, n = struct.unpack(">HI", h[2:])
                 b = f.read(n)
                 if kind == 5:
+                    self.asked.append(n)
+                    if n not in self.forms:
+                        c.close()
+                        return
                     c.sendall(self.message(6, b[:2] + b"\x10\x01" + bytes([self.code]) + bytes(4)))
                     c.sendall(self.message(7, b""))         # an alive check in between
                 elif kind == 0x8001:

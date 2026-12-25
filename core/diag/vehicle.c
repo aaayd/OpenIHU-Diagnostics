@@ -10,7 +10,9 @@ vehicle V;
 sample g_ring[RING];
 u32 g_ring_n;
 
-enum { C_NONE, C_CONNECT, C_DISCONNECT, C_FIND };
+enum { C_NONE, C_CONNECT, C_DISCONNECT, C_FIND, C_CHECK, C_SAVE };
+static char g_stick[12];
+static int g_files;
 static int g_cmd, g_cmd_kind, g_scan_kind;
 static u32 g_scan_mod, g_find_ip;
 static u32 g_want[SIGS_MAX];                                 /* until when somebody wants it (ticks), 0: nobody */
@@ -351,6 +353,7 @@ static void connect_now(void)
     return;
   }
   pl_log("connect: open, %s", link_text());
+  if (kind == LINK_DOIP && !ip && !S.worked) settings_set("worked", "1");
   if (link_now()->speaks == SPEAKS_OBD) obd_modules();
   V.obd = V.mods;
   for (i = 0; i < MODS && link_now()->modules; i++) {
@@ -463,6 +466,8 @@ static void worker(void *arg)
       connect_now();
     } else if (cmd == C_DISCONNECT) { link_stop(0); let_go(V_OFF, ""); }
     else if (cmd == C_FIND) find_now();
+    else if (cmd == C_CHECK) check_run();
+    else if (cmd == C_SAVE) { link_stop(0); check_save(g_stick, g_files); }
     else if (scan) { link_stop(0); if (scan == SCAN_FIND) scan_find(); else scan_run(scan, mod); }
     else if (V.phase == V_ON) {
       poll_once();
@@ -501,7 +506,8 @@ const char *vehicle_connect(int kind, const char *ip, u32 port)
 {
   u32 a = 0;
   if (kind != LINK_ELM && kind != LINK_DOIP && kind != LINK_SIM) return "Which kind of connection?";
-  if (kind != LINK_SIM && (!pl_parse_ip(ip, &a) || !a || (a & 0xff) == 0xff)) return "That is not an address like 192.168.0.10.";
+  if (kind == LINK_DOIP && !ip[0]) port = 0;            /* the built-in way: it finds the gateway itself */
+  else if (kind != LINK_SIM && (!pl_parse_ip(ip, &a) || !a || (a & 0xff) == 0xff)) return "That is not an address like 192.168.0.10.";
   if (port > 65535 || (!port && kind == LINK_ELM)) return "That is not a port number.";
   pl_lock();
   if (V.phase == V_CONNECTING) { pl_unlock(); return "It is connecting already."; }
@@ -514,9 +520,8 @@ const char *vehicle_connect(int kind, const char *ip, u32 port)
   pl_unlock();
   if (kind != LINK_SIM) {
     char t[12];
-    settings_set("ip", ip);
-    st_fmt(t, sizeof t, "%u", port); settings_set("port", t);
-    st_fmt(t, sizeof t, "%u", (u32)kind); settings_set("link", t);
+    if (kind == LINK_ELM) { settings_set("ip", ip); st_fmt(t, sizeof t, "%u", port); settings_set("port", t); }
+    st_fmt(t, sizeof t, "%u", (u32)kind); settings_set("way", t);
   }
   return 0;
 }
@@ -528,6 +533,20 @@ const char *vehicle_find(const char *ip)
   if (!pl_parse_ip(ip, &g_find_ip)) g_find_ip = 0;
   if (V.phase == V_ON || V.phase == V_CONNECTING) e = "Disconnect first.";
   else { g_finding = 1; g_cmd = C_FIND; }
+  pl_unlock();
+  return e;
+}
+
+const char *vehicle_check(const char *stick, int files)
+{
+  const char *e = 0;
+  if (stick && !stick_valid(stick)) return "There is no such USB stick.";
+  if (stick && !check_done()) return "There is no result yet.";
+  pl_lock();
+  if (V.phase == V_ON || V.phase == V_CONNECTING || V.phase == V_LOST) e = "Disconnect first.";
+  else if (g_cmd != C_NONE) e = "Something else is being done.";
+  else if (stick) { st_copy(g_stick, sizeof g_stick, stick); g_files = files; g_cmd = C_SAVE; }
+  else { check_begin(); g_cmd = C_CHECK; }
   pl_unlock();
   return e;
 }
@@ -578,7 +597,8 @@ void vehicle_state_json(st_buf *b)
   char why[160] = "";
   u32 i, scanned = 0, ok = 0, bad = 0;
   int lock = drive_lock(why, sizeof why);
-  const u8 *ip = (const u8 *)&V.ip;
+  u32 at = link_ip() ? link_ip() : V.ip;
+  const u8 *ip = (const u8 *)&at;
   for (i = 0; i < V.mods; i++) {
     if (V.mod[i].checked) scanned++;
     if (V.mod[i].state == M_OK) ok++;
@@ -589,7 +609,7 @@ void vehicle_state_json(st_buf *b)
   sb_fmt(b, ",\"link\":\"%s\",\"linkName\":", V.kind == LINK_ELM ? "elm" : V.kind == LINK_DOIP ? "doip" : V.kind == LINK_SIM ? "sim" : "");
   sb_json(b, ad ? ad->name : "");
   sb_str(b, ",\"linkText\":"); sb_json(b, ad ? link_text() : "");
-  sb_fmt(b, ",\"address\":\"%u.%u.%u.%u:%u\"", (u32)ip[0], (u32)ip[1], (u32)ip[2], (u32)ip[3], (u32)V.port);
+  sb_fmt(b, ",\"address\":\"%u.%u.%u.%u:%u\"", (u32)ip[0], (u32)ip[1], (u32)ip[2], (u32)ip[3], V.port ? (u32)V.port : 13400u);
   sb_str(b, ",\"vin\":"); sb_json(b, V.vin);
   sb_str(b, ",\"odo\":"); if (V.odo >= 0) sb_real(b, V.odo, 0); else sb_str(b, "null");
   sb_fmt(b, ",\"requests\":%u,\"failed\":%u,\"refusedByGuard\":%u,\"rtt\":%u", link_count(0), link_count(1), link_count(2), link_count(3));

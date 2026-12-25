@@ -112,6 +112,7 @@ static int get(const char *path, const char *q, st_buf *b)
   else if (st_eq(path, "/api/trends")) trends_json(b);
   else if (st_eq(path, "/api/settings")) { pl_lock(); settings_json(b); pl_unlock(); }
   else if (st_eq(path, "/api/found")) { pl_lock(); found_json(b); pl_unlock(); }
+  else if (st_eq(path, "/api/check")) { pl_lock(); check_json(b); pl_unlock(); }
   else if (st_eq(path, "/api/log")) log_json(b);
   else if (st_eq(path, "/api/export/preview")) export_preview_json(b);
   else return 0;
@@ -133,6 +134,8 @@ static const char *post(const char *path, const char *q, int *known)
   }
   if (st_eq(path, "/api/disconnect")) { vehicle_disconnect(); return 0; }
   if (st_eq(path, "/api/find")) { query(q, "ip", b, sizeof b); return vehicle_find(b); }
+  if (st_eq(path, "/api/check")) return vehicle_check(0, 0);
+  if (st_eq(path, "/api/check/save")) { query(q, "stick", a, sizeof a); return vehicle_check(a, (int)number(q, "files", 0)); }
   if (st_eq(path, "/api/parked")) { pl_lock(); V.parked = 1; pl_unlock(); return 0; }
   if (st_eq(path, "/api/scan")) {
     query(q, "kind", a, sizeof a);

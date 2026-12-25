@@ -6,12 +6,13 @@
 static const lk_adapter *g_ad;
 static char g_text[120];
 static volatile int g_stop;
-static u32 g_count[4];
+static u32 g_count[4], g_ip;
 
 const lk_adapter *link_now(void) { return g_ad; }
 const char *link_text(void) { return g_text; }
 void link_stop(int on) { g_stop = on; }
 int link_stopped(void) { return g_stop; }
+u32 link_ip(void) { return g_ad ? g_ip : 0; }
 u32 link_count(int what) { return g_count[what & 3]; }
 
 void link_say(const char *fmt, ...)
@@ -22,13 +23,8 @@ void link_say(const char *fmt, ...)
   __builtin_va_end(ap);
 }
 
-int link_open(int kind, u32 ip, u16 port, char *why, u32 cap)
+static int open_one(const lk_adapter *a, int kind, u32 ip, u16 port, char *why, u32 cap)
 {
-  const lk_adapter *a = kind == LINK_ELM ? &adapter_elm : kind == LINK_DOIP ? &adapter_doip : kind == LINK_SIM ? &adapter_sim : 0;
-  link_close();
-  g_text[0] = 0;
-  memset(g_count, 0, sizeof g_count);
-  if (!a) { st_copy(why, cap, "There is no such adapter."); return -1; }
   if (kind != LINK_SIM) {                              /* the unit's network framework: needed on a unit, or not; either way the link is tried */
     const u8 *p = (const u8 *)&ip;
     char host[40], no[160];
@@ -36,8 +32,40 @@ int link_open(int kind, u32 ip, u16 port, char *why, u32 cap)
     if (permit_acquire(host, no, sizeof no)) pl_log("link: going on without the unit's permit: %s", no);
   }
   if (a->open(ip, port, why, cap)) { permit_release(); return -1; }
-  g_ad = a;
+  g_ad = a; g_ip = ip;
   return 0;
+}
+
+/* nothing plugged in: whoever answered the search, then the gateways of the networks this unit is in */
+static int open_builtin(char *why, u32 cap)
+{
+  static doip_found f[8];
+  u32 ip[20], gate[10], n = 0, i, k, gates;
+  char no[200];
+  int found = doip_search(0, f, 8, no, sizeof no);
+  for (i = 0; (int)i < found; i++) ip[n++] = f[i].ip;
+  gates = doip_hosts(gate, 10);
+  for (i = 0; i < gates; i++) { for (k = 0; k < n && ip[k] != gate[i]; k++) {} if (k == n) ip[n++] = gate[i]; }
+  if (!n) { st_copy(why, cap, "The head unit has no network to the car at the moment."); return -1; }
+  st_copy(why, cap, "The car did not let the head unit in.");
+  for (i = 0; i < n && !g_stop; i++) {
+    const u8 *p = (const u8 *)&ip[i];
+    if (open_one(&adapter_doip, LINK_DOIP, ip[i], 13400, no, sizeof no) == 0) return 0;
+    pl_log("built in: %u.%u.%u.%u: %s", (u32)p[0], (u32)p[1], (u32)p[2], (u32)p[3], no);
+    if (!i) { st_cat(why, cap, " "); st_cat(why, cap, no); }
+  }
+  if (g_stop) st_copy(why, cap, "Stopped.");
+  return -1;
+}
+
+int link_open(int kind, u32 ip, u16 port, char *why, u32 cap)
+{
+  const lk_adapter *a = kind == LINK_ELM ? &adapter_elm : kind == LINK_DOIP ? &adapter_doip : kind == LINK_SIM ? &adapter_sim : 0;
+  link_close();
+  g_text[0] = 0;
+  memset(g_count, 0, sizeof g_count);
+  if (!a) { st_copy(why, cap, "There is no such adapter."); return -1; }
+  return kind == LINK_DOIP && !ip ? open_builtin(why, cap) : open_one(a, kind, ip, port, why, cap);
 }
 
 void link_close(void)

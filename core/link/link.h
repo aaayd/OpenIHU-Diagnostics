@@ -27,7 +27,8 @@ extern const lk_adapter adapter_elm, adapter_doip, adapter_sim;
 
 int guard_allows(const u8 *req, u32 n);                /* 1: a request that only reads */
 
-int link_open(int kind, u32 ip, u16 port, char *why, u32 cap);
+int link_open(int kind, u32 ip, u16 port, char *why, u32 cap);      /* DoIP with ip 0: the car's own network, whoever answers there */
+u32 link_ip(void);                                     /* who it is open to, 0: nobody */
 void link_close(void);
 const lk_adapter *link_now(void);                      /* 0: not open */
 const char *link_text(void);                           /* what the adapter said about itself */
@@ -45,4 +46,5 @@ const char *lk_why(int code);                          /* in words */
 
 /* DoIP: gateways that answer a vehicle identification request (ISO 13400-2). also: an address to ask as well, or 0 */
 typedef struct { u32 ip; u16 address; char vin[18]; } doip_found;
+u32 doip_hosts(u32 *ip, u32 cap);                      /* the gateways of this unit's own networks */
 int doip_search(u32 also, doip_found *f, u32 cap, char *why, u32 whycap);      /* how many, -1 with the reason */

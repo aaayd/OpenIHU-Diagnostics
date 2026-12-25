@@ -29,7 +29,7 @@ Scroll {
         Status { level: !app.s || app.s.phase === "connecting" ? "info" : app.s.message !== "" || app.s.phase === "lost" ? "watch" : "none"
                  label: !app.s ? "Waiting for the app's service" : app.s.phase === "connecting" ? "Connecting to the vehicle" : app.s.phase === "lost" ? "Connection lost, trying again" : "Not connected to a vehicle" }
         T { width: parent.width; color: app.dim
-            text: !app.s ? "It starts about a minute after the unit is switched on." : app.s.message !== "" ? app.s.message : app.s.phase === "off" ? "Live values and fault codes need a Wi-Fi OBD adapter in the vehicle. The head unit's own page works without." : "" }
+            text: !app.s ? "It starts about a minute after the unit is switched on." : app.s.message !== "" ? app.s.message : app.s.phase === "off" ? "Connect to read live values and fault codes. Nothing has to be plugged in to try it; the ignition has to be on." : "" }
         Row {
             visible: app.s !== null && app.s.phase !== "connecting" && app.s.phase !== "lost"; spacing: 12
             Btn { label: "Connect"; icon: "link"; onClicked: app.open("Connect") }

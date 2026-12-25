@@ -123,7 +123,7 @@ def package():
 def repo(folder):
     tool = os.path.join(os.path.dirname(HERE), "SPAppstore", "tools", "repo-tool.py")
     subprocess.check_call([sys.executable, tool, "add", folder, package(), "--version", version()[0], "--author", "aaayd", "--ihu", "3.2",
-                           "--summary", "Beta. Fault codes, live values and reports. Needs a Wi-Fi OBD adapter to read the car."])
+                           "--summary", "Beta. Fault codes, live values and reports. Tries to read the car with nothing plugged in; not yet proven on a car."])
     subprocess.check_call([sys.executable, tool, "check", folder])
 
 

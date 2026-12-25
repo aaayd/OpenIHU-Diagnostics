@@ -80,6 +80,7 @@ int main(int argc, char **argv)
   int i;
   for (i = 1; i < argc; i++) {
     if (st_eq(argv[i], "--root") && i + 1 < argc) root = argv[++i];
+    else if (st_eq(argv[i], "--gateway") && i + 1 < argc) pl_test_gateway = argv[++i];
     else if (st_eq(argv[i], "--ticks") && i + 1 < argc) st_parse_u32(argv[++i], &pl_ticks_from);
     else if (st_eq(argv[i], "--port") && i + 1 < argc) st_parse_u32(argv[++i], &port);
   }

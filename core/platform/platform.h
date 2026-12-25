@@ -12,6 +12,7 @@ void pl_free(void *p);
 u32 pl_ticks(void);
 #ifndef ST_IHU
 extern u32 pl_ticks_from;
+extern const char *pl_test_gateway;                     /* what the tests' stand-in unit has for a gateway */
 #endif
 void pl_sleep(u32 ms);
 void pl_log_open(const char *path);
@@ -75,5 +76,7 @@ typedef void (*pl_proc_fn)(void *ctx, const char *name, u32 id, u32 threads);
 int pl_processes(pl_proc_fn fn, void *ctx);           /* -1: this unit does not tell */
 typedef void (*pl_net_fn)(void *ctx, const char *name, const char *what, u32 type, const char *ip, const char *mask, const char *gateway);
 int pl_adapters(pl_net_fn fn, void *ctx);
+typedef void (*pl_sock_fn)(void *ctx, int udp, u32 ip, u32 port, u32 to, u32 to_port, u32 state);
+int pl_sockets(pl_sock_fn fn, void *ctx);             /* the network connections of all programs */
 typedef void (*pl_drv_fn)(void *ctx, const char *name, const char *key);
 int pl_drivers(pl_drv_fn fn, void *ctx);              /* the drivers that are loaded: HKLM\Drivers\Active */

@@ -34,7 +34,7 @@ def finish():
 
 
 class Unit:
-    def __init__(self, sticks=("UH10",), ticks=0):
+    def __init__(self, sticks=("UH10",), ticks=0, gateway="0.0.0.0"):
         import build
         atexit.register(lambda: self.proc and self.proc.kill())      # also when a test falls over
         self.root = tempfile.mkdtemp(prefix="openihu-diag-")
@@ -47,11 +47,12 @@ class Unit:
         with socket.socket() as s:
             s.bind(("127.0.0.1", 0))
             self.port = s.getsockname()[1]
+        self.gateway = gateway                          # of the stand-in unit's only network
         self.proc, self.ticks = None, ticks             # what the unit's millisecond clock starts at; 0: as it is
         self.start()
 
     def start(self):
-        self.proc = subprocess.Popen([SVC, "--root", self.root, "--port", str(self.port), "--ticks", str(self.ticks)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        self.proc = subprocess.Popen([SVC, "--root", self.root, "--port", str(self.port), "--ticks", str(self.ticks), "--gateway", self.gateway], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         for _ in range(100):
             try:
                 self.get("state")
