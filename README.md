@@ -3,8 +3,9 @@
 Fault codes, live values and reports on the screen of a Volvo with a Sensus head unit: Windows CE 7, ARM, Qt 5.1.
 
 > [!CAUTION]
-> **Beta. It has been tested with simulated cars only, not in a real one.** Unofficial software can damage the head unit; you use
-> this at your own risk. Use it while parked.
+> **This project is unfinished and should not be used.** Do not install it in a car. It has been tested with simulated cars only,
+> not in a real one, and unofficial software can damage the head unit. The code is here for development; the install steps below
+> describe how it is meant to work once it is ready.
 
 > [!WARNING]
 > Volvo [warns](https://static.nhtsa.gov/odi/tsbs/2017/MC-10130194-9999.pdf) that devices in the OBD socket can cause warnings and
